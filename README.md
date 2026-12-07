@@ -181,6 +181,10 @@ To validate full 6-DOF attitude stabilization, aerodynamic torque rejection, and
 <img width="1361" height="470" alt="Screenshot_٢٠٢٦١٢٠٤-١٦٥٢١٣_Chrome" src="https://github.com/user-attachments/assets/a7f3e3ff-32ae-4065-8acc-9770b7244615" />
 
 
+
+
+<img width="677" height="408" alt="IMG-20261207-WA0001(1)" src="https://github.com/user-attachments/assets/2724eea3-0e7c-4da7-86e5-610699565d4d" />
+
 ##  Core Engineering Features
 - **Zero-Heap Memory Allocation:** Fully deterministic execution designed to eliminate memory fragmentation and guarantee predictable real-time performance on microcontrollers.
 - **Cache-Line Optimized Architecture:** Data structures strictly aligned for modern multi-core embedded processors to maximize throughput and minimize latency.
