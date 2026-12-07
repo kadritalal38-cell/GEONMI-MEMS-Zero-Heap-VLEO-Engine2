@@ -181,9 +181,24 @@ To validate full 6-DOF attitude stabilization, aerodynamic torque rejection, and
 <img width="1361" height="470" alt="Screenshot_٢٠٢٦١٢٠٤-١٦٥٢١٣_Chrome" src="https://github.com/user-attachments/assets/a7f3e3ff-32ae-4065-8acc-9770b7244615" />
 
 
+### 5. Production Core Binary Verification: Memory Safety & Sanitizer Stress (`ASan` + `UBSan` + `Zero-Heap Trap`)
+
+Unlike earlier simulation-harness tests, this benchmark was executed directly against the **compiled proprietary production core binary (`Core Module 01/20`)**—verifying real flight-software integrity while keeping the underlying source code strictly confidential. Compiled with `-std=c++17 -O3` alongside **AddressSanitizer (`ASan`)**, **UndefinedBehaviorSanitizer (`UBSan`)**, and custom global `operator new/delete` abort traps across **5,000,000 continuous steps**:
+
+- **Verification Target:** `GEONMI-MEMS ZERO-HEAP VLEO | CORE MODULE 01/20` (Proprietary Core Binary)
+- **Cryptographic Proof (SHA-256):** `6df9e8fd48a59147779e62f29207e53f...`
+- **Combined Sanitizer Stress Test (`ASan` + `UBSan` + `Zero-Heap Trap`):**
+  - **Memory Safety Status:** `PASSED` (Exit Code `0`, `0` Overflows, `0` Undefined Behaviors)
+  - **Dynamic Heap Usage:** `0 Bytes` (Strict runtime abort trap enforced)
+  - **Execution Time:** `14.424s` real (`14.203s` user) for 5,000,000 steps
+- **Native Production Benchmark (`-O3` + `Zero-Heap Trap`):**
+  - **Memory Model:** `0 Bytes` Heap (`100%` Static/Stack deterministic allocation)
+  - **Execution Time:** `4.698s` real (`4.667s` user) — **~0.94 µs/step** throughput
 
 
 <img width="677" height="408" alt="IMG-20261207-WA0001(1)" src="https://github.com/user-attachments/assets/2724eea3-0e7c-4da7-86e5-610699565d4d" />
+
+
 
 ##  Core Engineering Features
 - **Zero-Heap Memory Allocation:** Fully deterministic execution designed to eliminate memory fragmentation and guarantee predictable real-time performance on microcontrollers.
