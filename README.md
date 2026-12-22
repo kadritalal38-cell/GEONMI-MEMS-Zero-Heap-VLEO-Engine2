@@ -81,6 +81,11 @@ This measurement audit confirms the mathematical and physical consistency of the
 
 <img width="1237" height="666" alt="Screenshot_٢٠٢٦١٢٢٣-٠٠٣٢٠٠_Accessibility" src="https://github.com/user-attachments/assets/c9b8a44d-2dab-4e02-a19c-aa8794077af4" />
 
+SHA-256 CRYPTOGRAPHIC INTEGRITY MANIFEST (Mohamed Talal Kadri):
+0781a5fdef1759140c4821f0d556cf168becf517b0f2579f181fbb376d0d12e2  GEONMI-MEMS VLEO Engine002
+b58ef3beab30f3cc081d43d8b103f8cc0eda049e290d0f96004a64c49ab68677  GEONMI-MEMS- VLEO -Engine 2
+448e9ca4de14920bea6d1cbf791666ab2f8daff0af410e0c93484343dd40e7  Official_Audit_Report.txt
+
 ---
 
 ## Google Colab Verification & Test Run
