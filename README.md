@@ -282,7 +282,6 @@ Executed against the **compiled proprietary core binary (`Core Module 01/20`)** 
 
 * **Sole Owner & Developer:** **Mohamed Talal Kadri**
 * **Direct Contact:**
-* talal.works38@gmail.com
-* kadritalal38@gmail.com 
+ * kadritalal38@gmail.com 
 
 > **Official Warning:** All rights reserved © 2026 Mohamed Talal Kadri. The GEONMI-MEMS engine architecture, source code, algorithms, hardware schematics, and associated documentation are proprietary intellectual property. Unauthorized copying, distribution, modification, reverse engineering, or commercial exploitation of any part of this project—in whole or in part—is strictly prohibited without prior written consent and a formal Non-Disclosure Agreement (NDA) with the owner. Legal action will be pursued against any unauthorized use or infringement.
