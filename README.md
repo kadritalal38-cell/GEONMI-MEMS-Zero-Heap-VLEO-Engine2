@@ -27,6 +27,54 @@ The GEONMI-MEMS engine is designed, developed, and maintained strictly as a gree
 **GEONMI-MEMS** is an advanced aerospace computing engine engineered to address the critical flight dynamics and control challenges of Very Low Earth Orbit (**VLEO ~250 km**) satellite constellations.
 By integrating atmospheric drag compensation, closed-loop micro-propulsion thrust modeling, and resilient state estimation for **GNSS-denied environments**, GEONMI-MEMS provides a comprehensive architecture for constellation station-keeping, precision orbit propagation, and secure satellite-to-satellite link operations.
 
+## 🛡️ Official Automated Software Integrity Level (SIL) Verification in GitHub Actions (Tamper-Proof Provenance)
+
+To ensure complete impartiality and prevent any manual tampering, the flight software architecture—comprising the GEONMI-MEMS VLEO 002 engine and its 250 kg-class extensible module—undergoes automated Software Integrity Level (SIL) verification on isolated GitHub Actions cloud servers. Each execution is cryptographically linked to the Git commit hash (SHA-1) and file integrity checksums (SHA-256).
+
+
+---
+
+### 1. Comprehensive Audit: Software Integrity, Fault Injection, and Timing (14/14 Passed)
+
+* **Audit Sequence Number:** `AUDIT-51164358754-14` | **Timestamp:** 2026-12-22 20:40:11 UTC | **Commit Hash:** 234819a3b7d7501e...
+
+* **Verification Scope and SIL Compliance:**
+This comprehensive audit validates both the core engine (CORE-002) and the 250 kg-class extension (EXT-250K) using strict compiler flags (`-std=c++17 -O2 -Wall -Wextra -Werror`). It verifies all results from standardized, interactive test suites executed within an immutable CI (Continuous Integration) pipeline.  * **Strict Zero-Heap Memory Compliance:** Verified 0 bytes of allocation across 0 dynamic allocation calls throughout the entire execution cycle.
+
+
+* **Long-term Stability and Real-Time Worst-Case Execution Time (WCET):** Successfully executed **500,000 consecutive 6-degree-of-freedom Runge-Kutta 4 (RK4) integration steps** with zero numerical drift, achieving a deterministic worst-case execution time (WCET) of **289 nanoseconds per step** (less than 0.3 microseconds)—well within the operational limits of the embedded flight computer.
+
+
+* **Numerical Time-Reversibility:** Achieved a spatial deviation of **0.00 micrometers** over 2,000 forward/backward (+dt/-dt) Runge-Kutta 4 (RK4) propagation steps.
+
+
+* **Fault-Injection Resilience (FDIR and Sensors):** Verified the immediate rejection of corrupted (NaN) sensor inputs, the activation of safety protocols for sub-modules/blocks, and deterministic state transitions within the "PersistentFDIRStateMachine" under various injected faults (e.g., low battery, execution time overruns, and loss of communication).  * **Qualification Result:** **Test Passed Successfully (14/14) - Ready for HIL (Hardware-in-the-Loop) System Qualification**
+
+---
+<img width="720" height="1208" alt="IMG-20261222-WA0016" src="https://github.com/user-attachments/assets/ba590d3a-2d0e-40f4-a1ec-d70d5d764dc6" />
+---
+
+<img width="720" height="1158" alt="IMG-20261222-WA0017" src="https://github.com/user-attachments/assets/8c29adda-4f68-4cc3-9bc1-8efb8caf02fd" />
+---
+### 2. Multi-Mass Scaling and Ballistic Force Balance Audit (Test Passed Successfully: 8/8)
+
+* **Audit Serial Number:** `AUDIT-51151765169-10` | **Timestamp:** `2026-12-22 19:40:31 UTC` | **Revision:** `5b0aa9acc2bf26623a79bc03089c0b7922f4df45`
+* **Verification Scope and Physical Scaling Laws:**
+This measurement audit confirms the mathematical and physical consistency of the `GEONMI-MEMS VLEO Engine 2` extension across four spacecraft mass tiers (**15.0 kg ← 60.0 kg ← 150.0 kg ← 250.0 kg**) over 2,000 orbital propagation steps:
+
+* **Monotonic Scaling of Inertia and Control Authority:** Strict monotonic scaling of the 3×3 isotropic inertia tensor (`I_diag`) and actuator control torque (`Nm`) has been verified, consistent with the spacecraft’s mass and geometry.  * **Balancing Aerodynamic Drag and Thrust in Very Low Earth Orbit ($F = ma$):** The precise physical proportionality between the baseline and heavy configurations was verified, demonstrating a 10-fold relative increase in atmospheric drag (0.159 mN at 15 kg vs. 1.588 mN at 250 kg), alongside a consistent net orbital acceleration under continuous electric propulsion (25 mN) and the transmission of CCSDS telemetry data packets.
+
+* **Qualification Result:** **Test Passed (8/8) – Zero Dedicated Memory (0 bytes)**
+
+*
+---
+<img width="720" height="694" alt="Screenshot_٢٠٢٦١٢٢٣-٠٠٢٩٤٧_Chrome" src="https://github.com/user-attachments/assets/8f696885-0f12-47b7-9312-3870dfc7d7b6" />
+---
+
+<img width="1237" height="666" alt="Screenshot_٢٠٢٦١٢٢٣-٠٠٣٢٠٠_Accessibility" src="https://github.com/user-attachments/assets/c9b8a44d-2dab-4e02-a19c-aa8794077af4" />
+
+---
+
 ## Google Colab Verification & Test Run
 
 ## Extended C++17 Verification: Endurance & Fault-Injection Benchmarks
