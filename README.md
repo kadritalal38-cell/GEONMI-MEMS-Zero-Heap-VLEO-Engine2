@@ -69,7 +69,7 @@ b58ef3beab30f3cc081d43d8b103f8cc...  GEONMI-MEMS-
 ---
 
 
-## Latest Milestone: Full-Core ARM Cortex-M3 Bare-Metal & Virtual HIL (PIL) Verification
+## Full-Core ARM Cortex-M3 Bare-Metal & Virtual HIL (PIL) Verification
 > **Engineering Stage:** Beyond Host-SIL — Qualified at **Processor-in-the-Loop (PIL) / Virtual HIL (vHIL)** level on target embedded flight architecture.
 
 On **December 23, 2026**, the complete **GEONMI-MEMS Flight Core (`CORE-002`)** and **250kg Scaling Extension (`EXT-250K`)** were cross-compiled (`arm-none-eabi-g++`) with zero operating system (`Bare-Metal`, `-nostartfiles`) and executed directly on a virtualized **ARM Cortex-M3** target (`QEMU lm3s6965evb`).
