@@ -27,7 +27,7 @@ The GEONMI-MEMS engine is designed, developed, and maintained strictly as a gree
 **GEONMI-MEMS** is an advanced aerospace computing engine engineered to address the critical flight dynamics and control challenges of Very Low Earth Orbit (**VLEO ~250 km**) satellite constellations.
 By integrating atmospheric drag compensation, closed-loop micro-propulsion thrust modeling, and resilient state estimation for **GNSS-denied environments**, GEONMI-MEMS provides a comprehensive architecture for constellation station-keeping, precision orbit propagation, and secure satellite-to-satellite link operations.
 
-## Full-Core ARM Bare-Metal & Virtual HIL Verification (`15 kg – 6,000 kg` Multi-Regime Envelope)
+## Latest Milestone: Full-Core ARM Bare-Metal & Virtual HIL Verification (`15 kg – 6,000 kg` Multi-Regime Envelope)
 
 The **GEONMI-MEMS Flight Core** has been independently verified via deterministic **Bare-Metal Processor-in-the-Loop (vHIL)** audits on an **ARM Cortex-M3** target (`QEMU lm3s6965evb`) with dynamic memory allocation strictly disabled at the system level (`_sbrk = -1`). These certification runs prove that a single **Zero-Heap C++17 (`DO-178C`)** binary architecture scales seamlessly across a **400x mass envelope**—from `15 kg` microsatellites in Very Low Earth Orbit (**VLEO**) up to `6,000 kg` (6-Ton) heavy orbital transfer vehicles executing **LEO-Exit** maneuvers.
 
