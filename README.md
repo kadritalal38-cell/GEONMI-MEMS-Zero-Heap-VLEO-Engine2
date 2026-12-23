@@ -11,15 +11,7 @@
 <img width="1904" height="1328" alt="IMG-20261201-WA4157" src="https://github.com/user-attachments/assets/f292c46f-08c8-4072-96df-2d1d4ed06f21" />
 
 
-## Civil Compliance & Eco-Friendly Design Notice
-The GEONMI-MEMS engine is designed, developed, and maintained strictly as a green, eco-friendly, and civil-use technology optimized for climate intelligence, ozone tracking, and space debris monitoring. This framework does not incorporate military-grade specifications, nor is it engineered for defense-classified applications. By prioritizing sustainable orbit life management and eco-friendly mission profiles, intellectual property transfers and technology licensing remain fully aligned with global civil space compliance and environmental sustainability standards.
 
-> **A Closed-Loop Autonomous Dynamics & Micro-Propulsion Engine for Next-Generation VLEO Constellations.**
-
----
-
-## Confidentiality Notice & Repository Status
-> **IMPORTANT:** The core source code, low-level architecture implementations, and hardware integration scripts of the GEONMI-MEMS engine are **strictly proprietary and closed-source**. They are securely maintained in a separate, private repository to ensure complete confidentiality and absolute intellectual property protection. Only high-level overviews and validation dashboards are showcased publicly.
 
 ---
 
@@ -347,7 +339,7 @@ Executed against the **compiled proprietary core binary (`Core Module 01/20`)** 
 - **Fault-Resilient Telemetry Management:** Integrated circular logging buffers and error-correction protocols designed to maintain data integrity under severe space environment conditions.
 
 
-* **Modular Core-and-Extension Architecture:** Separates the primary `15 kg` microsatellite core from a dedicated `250 kg` class extension module within a unified repository—preserving core deterministic integrity while enabling seamless scalability across the entire `15 kg – 250 kg -6000 kg` spacecraft envelope.
+* **Modular Core-and-Extension Architecture:** Separates the primary `15 kg` microsatellite core from a dedicated `250 kg` class extension module within a unified repository—preserving core deterministic integrity while enabling seamless scalability across the entire `15 kg – 250 kg - 6000 kg` spacecraft envelope.
 
 
 
