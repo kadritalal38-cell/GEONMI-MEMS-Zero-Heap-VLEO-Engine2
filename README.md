@@ -27,6 +27,39 @@ The GEONMI-MEMS engine is designed, developed, and maintained strictly as a gree
 **GEONMI-MEMS** is an advanced aerospace computing engine engineered to address the critical flight dynamics and control challenges of Very Low Earth Orbit (**VLEO ~250 km**) satellite constellations.
 By integrating atmospheric drag compensation, closed-loop micro-propulsion thrust modeling, and resilient state estimation for **GNSS-denied environments**, GEONMI-MEMS provides a comprehensive architecture for constellation station-keeping, precision orbit propagation, and secure satellite-to-satellite link operations.
 
+
+### 1. Latest Milestone: Full-Core ARM Cortex-M3 Bare-Metal & Virtual HIL (PIL) Verification
+> **Engineering Stage:** Beyond Host-SIL — Qualified at **Processor-in-the-Loop (PIL) / Virtual HIL (vHIL)** level on target embedded flight architecture.
+
+On **December 23, 2026**, the complete **GEONMI-MEMS Flight Core (`CORE-002`)** and **250kg Scaling Extension (`EXT-250K`)** were cross-compiled (`arm-none-eabi-g++`) with zero operating system (`Bare-Metal`, `-nostartfiles`) and executed directly on a virtualized **ARM Cortex-M3** target (`QEMU lm3s6965evb`).
+
+* **Target Architecture:** ARM Cortex-M3 (`-mcpu=cortex-m3 -mthumb`, Bare-Metal / No OS)
+* **Verified Memory Footprint:** **ROM = 22,456 Bytes** (~21.9 KB) | **Static RAM = 1,724 Bytes** (~1.68 KB)
+* **Hardware-Level Zero-Heap Enforcement:** Dynamic allocation disabled at the linker/syscall boundary (`_sbrk = -1`), guaranteeing deterministic execution with zero heap usage.
+* **On-Target Execution Suite (5/5 PASSED):**
+  1. Full-Core + 250kg Extension bare-metal compilation & linking.
+  2. 50-step 6-DOF RK4 VLEO orbit propagation (250 kg profile) executed inside ARM Cortex-M3.
+  3. Sub-orbit and invalid-mass fault injection guard verification on target.
+  4. CCSDS telemetry packet serialization with hardware-verified CRC-16.
+  5. Strict memory purity under disabled heap syscalls.
+
+#### Cryptographic Audit & GitHub Attestation (SHA-256)
+* **Certificate Serial ID:** `vHIL-51293977789-24`
+* **Verification Timestamp:** `2026-12-23 09:08:37 UTC`
+* **GitHub Commit Hash:** `7c744825c9ac9630...`
+* **Core Engine (`CORE-002`) SHA-256:** `0781a5fdef1759140c4821f0d556cf16...`
+* **250kg Extension (`EXT-250K`) SHA-256:** `b58ef3beab30f3cc081d43d8b103f8cc...`
+* **Signed Audit Report SHA-256:** `135b8a868b6b380f0f5c30f51edfe0be...`
+---
+<img width="720" height="1226" alt="Screenshot_٢٠٢٦١٢٢٣-١٢١١٠٢_Chrome" src="https://github.com/user-attachments/assets/b3bd28b7-9a89-41b2-b5c0-99465f5c6188" />
+
+
+
+---
+
+
+
+
 ## 🛡️ Official Automated Software Integrity Level (SIL) Verification in GitHub Actions (Tamper-Proof Provenance)
 
 To ensure complete impartiality and prevent any manual tampering, the flight software architecture—comprising the GEONMI-MEMS VLEO 002 engine and its 250 kg-class extensible module—undergoes automated Software Integrity Level (SIL) verification on isolated GitHub Actions cloud servers. Each execution is cryptographically linked to the Git commit hash (SHA-1) and file integrity checksums (SHA-256).
