@@ -346,7 +346,7 @@ Executed against the **compiled proprietary core binary (`Core Module 01/20`)** 
 - **Fault-Resilient Telemetry Management:** Integrated circular logging buffers and error-correction protocols designed to maintain data integrity under severe space environment conditions.
 
 
-* **Modular Core-and-Extension Architecture:** Separates the primary `15 kg` microsatellite core from a dedicated `250 kg` class extension module within a unified repository—preserving core deterministic integrity while enabling seamless scalability across the entire `15 kg – 250 kg` spacecraft envelope.
+* **Modular Core-and-Extension Architecture:** Separates the primary `15 kg` microsatellite core from a dedicated `250 kg` class extension module within a unified repository—preserving core deterministic integrity while enabling seamless scalability across the entire `15 kg – 250 kg -6000 kg` spacecraft envelope.
 
 
 
