@@ -353,10 +353,9 @@ Executed against the **compiled proprietary core binary (`Core Module 01/20`)** 
 
 ---
 
-## Intellectual Property & Official Warning Notice
+## Independence, Civil Scope & Commercial Inquiries
 
-* **Sole Owner & Developer:** **Mohamed Talal Kadri**
-* **Direct Contact:**
- * kadritalal38@gmail.com 
+This project is an independent, self-funded R&D effort not affiliated with any company, government, or institution, and is designed strictly for peaceful, civil, and commercial aerospace applications (such as Earth observation, telecommunications, and commercial orbital logistics) with no military or defense purpose. To protect intellectual property, the core source code and low-level implementations are maintained privately and are available for technical evaluation under a formal **Non-Disclosure Agreement (NDA)**; for licensing, partnerships, NDA requests, or commercial inquiries, please reach out directly via email at **kadritalal38@gmail.com**.
 
-> **Official Warning:** All rights reserved © 2026 Mohamed Talal Kadri. The GEONMI-MEMS engine architecture, source code, algorithms, hardware schematics, and associated documentation are proprietary intellectual property. Unauthorized copying, distribution, modification, reverse engineering, or commercial exploitation of any part of this project—in whole or in part—is strictly prohibited without prior written consent and a formal Non-Disclosure Agreement (NDA) with the owner. Legal action will be pursued against any unauthorized use or infringement.
+**Copyright © 2026 Mohamed Talal Kadri. All Rights Reserved.**
+
