@@ -28,7 +28,7 @@ The GEONMI-MEMS engine is designed, developed, and maintained strictly as a gree
 By integrating atmospheric drag compensation, closed-loop micro-propulsion thrust modeling, and resilient state estimation for **GNSS-denied environments**, GEONMI-MEMS provides a comprehensive architecture for constellation station-keeping, precision orbit propagation, and secure satellite-to-satellite link operations.
 
 
-##  Latest Milestone: Full-Core ARM Cortex-M3 Bare-Metal & Virtual HIL (PIL) Verification
+# Latest Milestone: Full-Core ARM Cortex-M3 Bare-Metal & Virtual HIL (PIL) Verification
 > **Engineering Stage:** Beyond Host-SIL — Qualified at **Processor-in-the-Loop (PIL) / Virtual HIL (vHIL)** level on target embedded flight architecture.
 
 On **December 23, 2026**, the complete **GEONMI-MEMS Flight Core (`CORE-002`)** and **250kg Scaling Extension (`EXT-250K`)** were cross-compiled (`arm-none-eabi-g++`) with zero operating system (`Bare-Metal`, `-nostartfiles`) and executed directly on a virtualized **ARM Cortex-M3** target (`QEMU lm3s6965evb`).
