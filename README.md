@@ -67,10 +67,7 @@ By integrating atmospheric drag compensation, closed-loop micro-propulsion thrus
 * **QEMU ARM Cortex-M3 Bare-Metal UART:** `ARM_PIL_OK|ALT_M=249999`
 * **Report Integrity SHA-256:** `c11c9e863b3ed928938abf50e3ac4dc286e3f194f08ad8b140d45f10de47dc59`
 
----
 
-> **Note on Google Colab Notebooks:**  
-> *The Google Colab notebooks listed below are exploratory and illustrative checks only, intended for preliminary reference alongside the automated GitHub Actions verification logs above.*
 ---
 <img width="720" height="1254" alt="Screenshot_٢٠٢٦١٢٢٦-١٣٣٧٣١_Chrome" src="https://github.com/user-attachments/assets/e0fa427f-5fa7-428f-bea4-3d723aef5350" />
 
