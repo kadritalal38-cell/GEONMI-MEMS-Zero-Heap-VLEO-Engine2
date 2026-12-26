@@ -27,7 +27,7 @@ By integrating atmospheric drag compensation, closed-loop micro-propulsion thrus
 
 > **Reading Guide:** All verification milestones, test logs, and performance benchmarks in this repository are presented in **reverse chronological order (from newest to oldest)** so reviewers can immediately inspect the latest flight-ready validations first.
 
-## Current Classification: Software Readiness Level: SRL 7** | **System Readiness: TRL 5 (HIL-Ready)**
+## Current Classification: Software Readiness Level: SRL 7 | **System Readiness: TRL 5 (HIL-Ready)**
 
 ### Flight Software & Pre-HIL Qualification (TRL 5 Verification)
 
