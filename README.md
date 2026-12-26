@@ -174,7 +174,8 @@ This comprehensive audit validates both the core engine (CORE-002) and the 250 k
 <img width="720" height="1208" alt="IMG-20261222-WA0016" src="https://github.com/user-attachments/assets/ba590d3a-2d0e-40f4-a1ec-d70d5d764dc6" />
 
 ---
-#### SHA-256 CRYPTOGRAPHIC INTEGRITY MANIFEST (Mohamed Talal Kadri):
+
+ ### SHA-256 CRYPTOGRAPHIC INTEGRITY MANIFEST (Mohamed Talal Kadri):
 0781a5fdef1759140c4821f0d556cf16...  GEONMI-MEMS
 b58ef3beab30f3cc081d43d8b103f8cc...  GEONMI-MEMS-
 9f24a3bf63151efe15f65e49abece469...  Official_Audit_Report.txt
