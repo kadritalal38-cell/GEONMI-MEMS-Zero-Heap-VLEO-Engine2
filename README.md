@@ -40,7 +40,7 @@ To prove hard real-time determinism and long-duration numerical stability, the c
 * **Source Core SHA-256:** `0781a5fdef1759140c4821f0d556cf168becf517b0f2579f181fbb376d0d12e2`
 * **ARM Cortex-M3 Object SHA-256:** `3c7fa378fb79b0a1fc79e209280137d7161a554021e987304da9854aef39e94`
 * **Report Integrity SHA-256:** `1baf853341f8cd5e3b4a3642354cc0b09afcd7313d8b4e40fd999891b58bcdb`
-*
+
 
 ---
 
