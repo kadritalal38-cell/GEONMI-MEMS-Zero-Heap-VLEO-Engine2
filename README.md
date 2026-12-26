@@ -27,24 +27,53 @@ By integrating atmospheric drag compensation, closed-loop micro-propulsion thrus
 
 > **Reading Guide:** All verification milestones, test logs, and performance benchmarks in this repository are presented in **reverse chronological order (from newest to oldest)** so reviewers can immediately inspect the latest flight-ready validations first.
 
-## Current Classification: Software Readiness Level: SRL 7 **System Readiness: TRL 5 (HIL-Ready)**
+### Maturity & Readiness Classification
+* **Software Readiness Level:** **SRL 7** *(Highest Pre-Hardware Software Maturity — Bare-Metal C++17 Zero-Heap Flight Code validated via Strict 9-Gate SIL & ARM Cortex-M3 Virtual-PIL)*
+* **System Readiness Bridge:** **TRL 4+ → TRL 5 (HIL-Ready)** *(Software architecture is 100% qualified for physical flight-computer flashing and Hardware-in-the-Loop integration toward TRL 5)*
 
-### Flight Software & Pre-HIL Qualification (TRL 5 Verification)
-
-This latest verification milestone elevates the **GEONMI-MEMS VLEO Engine 002** core beyond conventional **Software-in-the-Loop (SIL)** simulation into **Bare-Metal Cross-Target & Pre-Hardware-in-the-Loop (Pre-HIL) Qualification (TRL 5)**. Rather than merely validating orbital equations on a desktop host, the flight core was subjected to a strict 7-gate aerospace CI pipeline enforcing **ISO C++17 (`-Wall -Wextra -Werror`)**, **NASA/JPL Power of 10 (Zero-Heap Rule 3)**, **MISRA C++ / SEI CERT static compliance**, **ASan/UBSan memory sanitization**, and **bare-metal cross-compilation (`-nostdlib`) for an ARM Cortex-M3 flight MCU** (`Flash: 6,520 B | RAM: 0 B`).
-
-To prove hard real-time determinism and long-duration numerical stability, the core executed **50,000,000 continuous 4th-order Runge-Kutta (RK4) physics steps** (~5.78 days of simulated flight at 100 Hz) incorporating dynamic orbital eclipse thrust cutoffs, persistent **FDIR** fault evaluation, and **56-byte CCSDS** telemetry packet serialization—completing the full endurance run in **10.546 seconds** with an average cycle execution time of **210.9 ns** (`WCET: 212,781 ns`).
-
-* **Audit Reference:** `GEONMI-ENG002-HIL-32` (`2026-12-26 00:00:15 UTC`)
-* **Verified Commit SHA:** `dfc44a7e3d33809c`
-* **Source Core SHA-256:** `0781a5fdef1759140c4821f0d556cf168becf517b0f2579f181fbb376d0d12e2`
-* **ARM Cortex-M3 Object SHA-256:** `3c7fa378fb79b0a1fc79e209280137d7161a554021e987304da9854aef39e94`
-* **Report Integrity SHA-256:** `1baf853341f8cd5e3b4a3642354cc0b09afcd7313d8b4e40fd999891b58bcdb`
-
+> **Why SRL 7 / TRL 4+?**  
+> In aerospace engineering standards, **SRL 7** represents complete, deterministic, and hardware-ready flight software verified on a target processor architecture (`ARM Cortex-M3`). Advancing from **TRL 4+** to **TRL 5–6** requires flashing this verified firmware onto physical flight hardware and executing environmental/HIL laboratory tests.
 
 ---
 
-<img width="720" height="1294" alt="Screenshot_٢٠٢٦١٢٢٦-٠٣٥٢٢٨_Chrome" src="https://github.com/user-attachments/assets/fa16eb0c-2e0b-4a1b-8691-efb1d3155142" />
+## Latest Official Verification: Strict 9-Gate Max-SIL & Virtual-PIL Audit (Run #40)
+
+* **Owner:** Mohamed Talal Kadri
+* **Timestamp (UTC):** 2026-12-26 10:36:15 UTC
+* **GitHub Actions Run:** `#40` (`Success`)
+* **Commit SHA:** `dc6627fe328225cb630d45bd575d4e6a96e30f64`
+* **Audited Core Module:** `GEONMI-MEMS VLEO Engine002`
+* **Core Source SHA-256:** `0781a5fdef1759140c4821f0d556cf168becf517b0f2579f181fbb376d0d12e2`
+* **FINAL VERDICT:** **PASS**
+
+### 9-Gate Verification Matrix
+
+| Gate | Audit Check | Verdict |
+| :--- | :--- | :--- |
+| **G1** | Strict C++17 Compilation (`-Wall -Wextra -Werror`) | **PASS** |
+| **G2** | Zero Dynamic Heap Allocation (`malloc`/`new` check) | **PASS** |
+| **G3** | Address & Undefined Behavior Sanitizer (`ASan`/`UBSan`) | **PASS** |
+| **G4** | Static Code Analysis Execution (`cppcheck`) | **PASS** |
+| **G5** | Zero Static Analysis Warnings | **PASS** |
+| **G6** | ARM Cortex-M3 Bare-Metal Firmware Linking (`.elf`) | **PASS** |
+| **G7** | 1,000,000-Cycle RK4 Orbital & Eclipse Simulation | **PASS** |
+| **G8** | FDIR Fault State Transition & CCSDS Packet Integrity | **PASS** |
+| **G9** | Virtual-PIL Bare-Metal Execution on QEMU ARM Cortex-M3 | **PASS** |
+
+### Verified Telemetry & Resource Footprint
+* **1M-Cycle Orbital Simulation:** `CYCLES=1000000 | TIME=0.215s | AVG=215.0ns | WCET=49304ns | FINAL_ALT=202.77km`
+* **FDIR & CCSDS Protocol:** `FDIR_TRANSITION=0->3 | CCSDS_SIZE=56B | BOUNDARY=OK`
+* **ARM Cortex-M3 Firmware Footprint:** `Flash (.text): 15,088 B | RAM (.data + .bss): 612 B`
+* **QEMU ARM Cortex-M3 Bare-Metal UART:** `ARM_PIL_OK|ALT_M=249999`
+* **Report Integrity SHA-256:** `c11c9e863b3ed928938abf50e3ac4dc286e3f194f08ad8b140d45f10de47dc59`
+
+---
+
+> **Note on Google Colab Notebooks:**  
+> *The Google Colab notebooks listed below are exploratory and illustrative checks only, intended for preliminary reference alongside the automated GitHub Actions verification logs above.*
+---
+<img width="720" height="1254" alt="Screenshot_٢٠٢٦١٢٢٦-١٣٣٧٣١_Chrome" src="https://github.com/user-attachments/assets/e0fa427f-5fa7-428f-bea4-3d723aef5350" />
+
 
 ---
 ## Full-Core ARM Bare-Metal & Virtual HIL Verification (`15 kg – 6,000 kg` Multi-Regime Envelope)
