@@ -1,4 +1,5 @@
 # GEONMI-MEMS Engine
+https://zenodo.org/records/25546722
 
 [![Project Status: Proprietary Architecture](https://img.shields.io/badge/Status-Proprietary%20IP-red.svg)]()
 [![Core Language: C++17](https://img.shields.io/badge/Language-C%2B%2B17-blue.svg)]()
